@@ -464,7 +464,7 @@ export default class ValePlugin extends Plugin {
   }
 
   private async fetchLatestValeRelease(): Promise<{ version: string; assetName: string; downloadUrl: string }> {
-    const response = await requestUrl({ url: 'https://api.github.com/repos/errata-ai/vale/releases/latest' });
+    const response = await requestUrl({ url: 'https://api.github.com/repos/vale-cli/vale/releases/latest' });
     const data = response.json as { tag_name: string; assets: { name: string; browser_download_url: string }[] };
 
     const version = data.tag_name.replace(/^v/, '');
